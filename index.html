@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Theorie auto – verkeersborden</title>
+<meta name="description" content="Alle verkeersborden uit het RVV 1990 leren, met uitleg, tips, oefenquiz en examenvragen voor het CBR-theorie-examen auto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1420);--ink:light-dark(#111823,#eef2f7);--zacht:light-dark(#4b5563,#a9b4c2);--lijn:light-dark(#e3e7ee,#243145);--kaart:light-dark(#f5f7fa,#152033);--blauw:#0c4da2;--rood:#d4142a;--goed:#1a7f3c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+header.held{background:var(--blauw);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 32px)}
+.held .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 12px;font-weight:800}
+.held p{font-size:18px;margin:0 0 20px;max-width:34em;opacity:.92}
+.muur{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.muur img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:10px;padding:6px}
+.stand{display:flex;gap:22px;flex-wrap:wrap;font-weight:600}
+.stand b{display:block;font-size:30px;line-height:1}
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--lijn)}
+nav.tabs .in{display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px)}
+nav.tabs a{flex:none;padding:14px 14px 12px;color:var(--zacht);text-decoration:none;font-weight:600;border-bottom:3px solid transparent}
+nav.tabs a[aria-current]{color:var(--ink);border-color:var(--rood)}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 8px}
+.uitleg{color:var(--zacht);max-width:44em;margin:0 0 18px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.chips button{font:inherit;font-weight:600;border:1px solid var(--lijn);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.vorm{background:var(--kaart);border-left:4px solid var(--blauw);padding:12px 16px;border-radius:6px;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.bord{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;background:var(--kaart);border-radius:12px;padding:14px;align-items:start}
+.bord img{width:88px;height:88px;object-fit:contain;background:#fff;border-radius:8px;padding:4px}
+.code{font-weight:800;color:var(--blauw)}
+:root .code{color:light-dark(#0c4da2,#7fb0ff)}
+.bord h3{font-size:16px;margin:2px 0 4px;line-height:1.3}
+.bord p{margin:4px 0 0;font-size:15px}
+.tip{color:light-dark(#8a1020,#ff9aa6);font-weight:600}
+.gezien{float:right;font-size:13px;color:var(--goed);font-weight:600}
+input[type=search]{font:inherit;font-size:16px;width:100%;max-width:420px;padding:11px 14px;border:1px solid var(--lijn);border-radius:10px;background:var(--bg);color:var(--ink);margin:0 0 14px}
+.quiz{max-width:720px}
+.vraagkaart{background:var(--kaart);border-radius:16px;padding:20px}
+.vraagkaart .groot{display:block;width:min(220px,60vw);height:min(220px,60vw);object-fit:contain;margin:0 auto 14px;background:#fff;border-radius:12px;padding:8px}
+.vraag{font-size:20px;font-weight:800;line-height:1.3;margin:0 0 14px}
+.opties{display:grid;gap:10px}
+.opties.plaatjes{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opties button{font:inherit;text-align:left;padding:13px 16px;min-height:48px;border:2px solid var(--lijn);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer}
+.opties.plaatjes button{padding:8px;display:grid;place-items:center}
+.opties.plaatjes img{width:100%;max-width:140px;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:8px}
+.opties button.ok{border-color:var(--goed);background:light-dark(#e8f6ec,#0f2e1b)}
+.opties button.fout{border-color:var(--rood);background:light-dark(#fdeaec,#3a1218)}
+.feedback{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--bg)}
+.knop{font:inherit;font-weight:800;background:var(--rood);color:#fff;border:0;border-radius:12px;padding:13px 22px;min-height:48px;cursor:pointer}
+.knop.licht{background:transparent;color:var(--ink);border:2px solid var(--lijn)}
+.rij{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.balk{height:8px;background:var(--lijn);border-radius:99px;overflow:hidden;margin:0 0 14px}
+.balk i{display:block;height:100%;background:var(--goed)}
+.plan ol{padding-left:22px;max-width:44em}.plan li{margin:0 0 10px}
+.klaar{color:var(--goed);font-weight:800}
+footer{color:var(--zacht);font-size:14px;border-top:1px solid var(--lijn)}
+:focus-visible{outline:3px solid #ffbf00;outline-offset:2px}
+@media(max-width:760px){.held .in{grid-template-columns:1fr}.muur{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.muur img{border-radius:6px;padding:3px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="held band">
+ <div class="in">
+  <div>
+   <h1>Alle verkeersborden, stap voor stap</h1>
+   <p>Blok 1 van je theorie: elk bord uit de wet met wat het betekent, een tip voor het examen, en oefenen tot je ze allemaal kent.</p>
+   <div class="stand"><span><b id="sGezien">0</b>borden geleerd</span><span><b id="sGoed">0</b>quizvragen goed</span><span><b>176</b>borden in totaal</span></div>
+  </div>
+  <div class="muur" id="muur" aria-hidden="true"></div>
+ </div>
+</header>
+<nav class="tabs"><div class="in">
+ <a href="#leren">1. Leren</a><a href="#oefenen">2. Oefenen</a><a href="#examen">3. Examenvragen</a><a href="#plan">Leerplan</a>
+</div></nav>
+
+<main>
+<section class="band" id="v-leren"><div class="in">
+ <h2>Leren: wat betekent elk bord?</h2>
+ <p class="uitleg">Kies een groep. Lees de vorm-regel eerst, die helpt je ook bij borden die je nog nooit zag. Tik op een bord als je het kent, dan telt het mee.</p>
+ <div class="chips" id="groepen"></div>
+ <div class="vorm" id="vorm"></div>
+ <input type="search" id="zoek" placeholder="Zoek een bord, bijv. parkeren of C6" aria-label="Zoek een bord">
+ <div class="grid" id="lijst"></div>
+</div></section>
+
+<section class="band" id="v-oefenen" hidden><div class="in quiz">
+ <h2>Oefenen</h2>
+ <p class="uitleg">Fout beantwoorde borden komen later in de ronde terug, tot je ze goed hebt.</p>
+ <div class="chips" id="qgroepen"></div>
+ <div class="chips" id="qsoort"></div>
+ <div class="balk"><i id="qbalk" style="width:0"></i></div>
+ <div class="vraagkaart" id="qkaart"></div>
+</div></section>
+
+<section class="band" id="v-examen" hidden><div class="in quiz">
+ <h2>Examenvragen over borden</h2>
+ <p class="uitleg">Zo vraagt het CBR het: een situatie met een bord, en jij kiest wat je doet. Lees de uitleg ook als je het goed had.</p>
+ <div class="balk"><i id="ebalk" style="width:0"></i></div>
+ <div class="vraagkaart" id="ekaart"></div>
+</div></section>
+
+<section class="band plan" id="v-plan" hidden><div class="in">
+ <h2>Leerplan tot het examen</h2>
+ <p class="uitleg">Het examen is één geheel: 50 vragen in 30 minuten, en je moet er minstens 44 goed hebben. Een deel van de vragen gebruikt korte filmpjes van verkeerssituaties. We doen het per blok.</p>
+ <ol>
+  <li><span class="klaar">Nu:</span> <b>Verkeersborden</b>, alle borden uit de wet (deze pagina).</li>
+  <li><b>Voorrang en kruispunten</b>: rechts gaat voor, haaientanden, rotondes, verkeerslichten en de rangorde.</li>
+  <li><b>Snelheid en verkeersregels</b>: welke snelheid waar, plaats op de weg, richting aangeven.</li>
+  <li><b>Inhalen, invoegen en ritsen</b>.</li>
+  <li><b>Stilstaan en parkeren</b>: waar wel en waar niet.</li>
+  <li><b>Autosnelweg</b>: oprit, vluchtstrook, matrixborden, pech.</li>
+  <li><b>Gevaarherkenning</b>: situaties inschatten, remmen of gas los.</li>
+  <li><b>Rijhulpsystemen</b>: cruise control, rijstrookhulp, noodrem, dode-hoekwaarschuwing.</li>
+  <li><b>Mens, voertuig en milieu</b>: alcohol, vermoeidheid, verlichting, banden.</li>
+  <li><b>Proefexamens</b> van 50 vragen, tot je steeds 44 of meer haalt.</li>
+ </ol>
+ <p class="uitleg">Voor de filmpjes oefen je ook met gratis oefenexamens van oefensites. Doe dat pas als je blok 1 tot 7 kent.</p>
+</div></section>
+</main>
+
+<footer class="band"><div class="in">Borden en officiële omschrijvingen: Bijlage 1 van het Reglement verkeersregels en verkeerstekens 1990 (wetten.overheid.nl, geldend vanaf 1 juli 2026). Uitleg en vragen zijn zelf gemaakt om te oefenen; bij twijfel geldt de wet.</div></footer>
+
+<script src="data.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const img=c=>'borden/'+c+'.webp';
+const plaatje=b=>b[4]?b[4][0]:b[0];
+const opslag={lees(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},schrijf(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const gezien=new Set(opslag.lees('gezien',[]));
+let goedTotaal=opslag.lees('goed',0);
+const stand=()=>{$('#sGezien').textContent=gezien.size;$('#sGoed').textContent=goedTotaal};
+stand();
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const groepVan=c=>c[0];
+
+// Muur met borden in de kop
+$('#muur').innerHTML=['A1','B6','C2','E1','F1','J21','B1','D1','G5','E2','C6','J12'].map(c=>`<img src="${img(c)}" alt="">`).join('');
+
+// Leren
+let groep='A';
+const lijst=()=>{
+ const q=$('#zoek').value.trim().toLowerCase();
+ const rij=BORDEN.filter(b=>q?(b[0].toLowerCase()===q||(b[1]+' '+(b[2]||'')).toLowerCase().includes(q)):groepVan(b[0])===groep);
+ $('#vorm').hidden=!!q; $('#vorm').textContent=VORM[groep];
+ $('#lijst').innerHTML=rij.map(b=>`<div class="bord" data-c="${b[0]}" tabindex="0" role="button" aria-label="${esc(b[0])} gelezen markeren">
+  <img src="${img(plaatje(b))}" alt="Bord ${esc(b[0])}" loading="lazy">
+  <div>${gezien.has(b[0])?'<span class="gezien">✓ geleerd</span>':''}<span class="code">${esc(b[0])}</span>
+  <h3>${esc(b[1])}</h3>${b[2]?`<p>${esc(b[2])}</p>`:''}${b[3]?`<p class="tip">Tip: ${esc(b[3])}</p>`:''}</div></div>`).join('')||'<p>Niets gevonden.</p>';
+};
+const chips=(el,items,actief,klik)=>{el.innerHTML=items.map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${k===actief}">${esc(t)}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b)klik(b.dataset.k)}};
+const groepItems=Object.entries(GROEPEN).map(([k,t])=>[k,k+' '+t]);
+const tekenGroepen=()=>chips($('#groepen'),groepItems,groep,k=>{groep=k;$('#zoek').value='';tekenGroepen();lijst()});
+tekenGroepen();lijst();
+$('#zoek').addEventListener('input',lijst);
+const markeer=e=>{const k=e.target.closest('.bord');if(!k)return;const c=k.dataset.c;gezien.has(c)?gezien.delete(c):gezien.add(c);opslag.schrijf('gezien',[...gezien]);stand();lijst()};
+$('#lijst').addEventListener('click',markeer);
+$('#lijst').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();markeer(e)}});
+
+// Oefenen
+let qGroep='A', qSoort='bord', rij=[], nr=0, ronde=0;
+const schud=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const qItems=[['alle','Alle borden']].concat(groepItems.filter(([k])=>k!=='K'));
+const tekenQ=()=>{chips($('#qgroepen'),qItems,qGroep,k=>{qGroep=k;tekenQ();start()});chips($('#qsoort'),[['bord','Bord → betekenis'],['tekst','Betekenis → bord']],qSoort,k=>{qSoort=k;tekenQ();start()})};
+const start=()=>{const pool=BORDEN.filter(b=>qGroep==='alle'?b[0][0]!=='K':groepVan(b[0])===qGroep);rij=schud(pool);nr=0;ronde=pool.length;toon()};
+const afleiders=b=>{const zelfde=BORDEN.filter(x=>x!==b&&groepVan(x[0])===groepVan(b[0])&&x[1]!==b[1]);const rest=BORDEN.filter(x=>x!==b&&x[1]!==b[1]&&!zelfde.includes(x));return schud(zelfde).concat(schud(rest)).slice(0,3)};
+const toon=()=>{
+ $('#qbalk').style.width=Math.min(100,100*nr/Math.max(1,ronde))+'%';
+ if(nr>=rij.length){$('#qkaart').innerHTML=`<p class="vraag">Ronde klaar! Alles goed beantwoord.</p><div class="rij"><button class="knop" id="qopnieuw">Nog een ronde</button></div>`;$('#qopnieuw').onclick=start;return}
+ const b=rij[nr];const opties=schud([b].concat(afleiders(b)));
+ if(qSoort==='bord'){
+  $('#qkaart').innerHTML=`<img class="groot" src="${img(plaatje(b))}" alt="Welk bord is dit?"><p class="vraag">Wat betekent dit bord?</p><div class="opties">${opties.map((o,i)=>`<button type="button" data-i="${i}">${esc(o[1])}</button>`).join('')}</div><div id="qfb"></div>`;
+ } else {
+  $('#qkaart').innerHTML=`<p class="vraag">Welk bord betekent: “${esc(b[1])}”?</p><div class="opties plaatjes">${opties.map((o,i)=>`<button type="button" data-i="${i}" aria-label="Optie ${i+1}"><img src="${img(plaatje(o))}" alt=""></button>`).join('')}</div><div id="qfb"></div>`;
+ }
+ const knoppen=[...$('#qkaart').querySelectorAll('.opties button')];
+ knoppen.forEach(k=>k.onclick=()=>{
+  if(knoppen.some(x=>x.disabled))return;
+  const keuze=opties[+k.dataset.i];const goed=keuze===b;
+  knoppen.forEach(x=>{x.disabled=true;if(opties[+x.dataset.i]===b)x.classList.add('ok')});
+  if(!goed){k.classList.add('fout');rij.splice(Math.min(rij.length,nr+4),0,b)}else{goedTotaal++;opslag.schrijf('goed',goedTotaal);stand()}
+  $('#qfb').innerHTML=`<div class="feedback"><b>${goed?'Goed!':'Niet goed.'}</b> <span class="code">${esc(b[0])}</span>: ${esc(b[1])}${b[2]?'<br>'+esc(b[2]):''}${b[3]?`<br><span class="tip">Tip: ${esc(b[3])}</span>`:''}</div><div class="rij"><button class="knop" id="qvolgende">Volgende</button></div>`;
+  $('#qvolgende').onclick=()=>{nr++;toon()};$('#qvolgende').focus();
+ });
+};
+tekenQ();start();
+
+// Examenvragen
+let erij=schud(EXAMEN), enr=0, egoed=0;
+const etoon=()=>{
+ $('#ebalk').style.width=(100*enr/erij.length)+'%';
+ if(enr>=erij.length){$('#ekaart').innerHTML=`<p class="vraag">Je had er ${egoed} van de ${erij.length} goed.</p><p>${egoed>=Math.ceil(erij.length*0.88)?'Dat is examenniveau (88% of meer).':'Voor het examen heb je 88% nodig. Lees de uitleg van de fouten en probeer het nog eens.'}</p><div class="rij"><button class="knop" id="eopnieuw">Opnieuw</button></div>`;$('#eopnieuw').onclick=()=>{erij=schud(EXAMEN);enr=0;egoed=0;etoon()};return}
+ const v=erij[enr];
+ $('#ekaart').innerHTML=`<img class="groot" src="${img(v.b)}" alt="Bord ${esc(v.b)}"><p class="vraag">${esc(v.v)}</p><div class="opties">${v.o.map((o,i)=>`<button type="button" data-i="${i}">${esc(o)}</button>`).join('')}</div><div id="efb"></div>`;
+ const knoppen=[...$('#ekaart').querySelectorAll('.opties button')];
+ knoppen.forEach(k=>k.onclick=()=>{
+  if(knoppen.some(x=>x.disabled))return;
+  const goed=+k.dataset.i===v.a; if(goed)egoed++;
+  knoppen.forEach(x=>{x.disabled=true;if(+x.dataset.i===v.a)x.classList.add('ok')}); if(!goed)k.classList.add('fout');
+  $('#efb').innerHTML=`<div class="feedback"><b>${goed?'Goed!':'Niet goed.'}</b> ${esc(v.u)}</div><div class="rij"><button class="knop" id="evolgende">Volgende</button></div>`;
+  $('#evolgende').onclick=()=>{enr++;etoon()};$('#evolgende').focus();
+ });
+};
+etoon();
+
+// Tabs via #
+const tabs=['leren','oefenen','examen','plan'];
+const route=()=>{const h=location.hash.slice(1);const t=tabs.includes(h)?h:'leren';tabs.forEach(x=>{$('#v-'+x).hidden=x!==t;const a=document.querySelector(`nav a[href="#${x}"]`);a.toggleAttribute('aria-current',x===t)})};
+addEventListener('hashchange',()=>{route();window.scrollTo({top:document.querySelector('nav.tabs').offsetTop})});
+route();
+}
+</script>
+</body>
+</html>
