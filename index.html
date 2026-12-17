@@ -65,9 +65,25 @@ footer{color:var(--zacht);font-size:14px;border-top:1px solid var(--lijn)}
 :focus-visible{outline:3px solid #ffbf00;outline-offset:2px}
 @media(max-width:760px){.held .in{grid-template-columns:1fr}.muur{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.muur img{border-radius:6px;padding:3px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.blokken{background:light-dark(#0a3f86,#0a2a55);color:#fff}
+.blokken .in{display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px)}
+.blokken a,.blokken span{flex:none;font-weight:700;font-size:14px;padding:7px 12px;border-radius:999px;color:#fff;text-decoration:none;white-space:nowrap}
+.blokken a{background:#ffffff1f}.blokken a[aria-current]{background:#fff;color:var(--blauw)}
+.blokken span{opacity:.5}
+.wd{border-bottom:2px dotted currentColor;cursor:help;text-decoration:none}
+.wd:hover{background:light-dark(#fff4c2,#3a3313)}
+.wpop{position:absolute;z-index:50;background:var(--ink);color:var(--bg);padding:12px 14px;border-radius:10px;font-size:15px;line-height:1.45;box-shadow:0 10px 30px #0004}
+.wpop b{display:block;margin-bottom:2px}
+.wlijst{margin-top:14px;font-size:15px;background:var(--bg);border-radius:10px;padding:10px 14px}
+.wlijst summary{cursor:pointer;font-weight:700}
+.wlijst dl{margin:8px 0 0}.wlijst dt{font-weight:700;margin-top:8px}.wlijst dd{margin:0;color:var(--zacht)}
 </style>
 </head>
 <body>
+<nav class="blokken" aria-label="Blokken"><div class="in">
+ <a href="./" aria-current="page">Blok 1 · Borden</a><a href="blok2.html">Blok 2 · Voorrang</a><span>Blok 3 · Snelheid</span><span>Blok 4 · Inhalen</span><span>Blok 5 · Parkeren</span><span>Blok 6 · Snelweg</span><span>Blok 7 · Gevaar</span><span>Blok 8 · Rijhulp</span><span>Blok 9 · Mens en auto</span><span>Blok 10 · Proefexamens</span>
+</div></nav>
 <header class="held band">
  <div class="in">
   <div>
@@ -112,8 +128,8 @@ footer{color:var(--zacht);font-size:14px;border-top:1px solid var(--lijn)}
  <h2>Leerplan tot het examen</h2>
  <p class="uitleg">Het examen is één geheel: 50 vragen in 30 minuten, en je moet er minstens 44 goed hebben. Een deel van de vragen gebruikt korte filmpjes van verkeerssituaties. We doen het per blok.</p>
  <ol>
-  <li><span class="klaar">Nu:</span> <b>Verkeersborden</b>, alle borden uit de wet (deze pagina).</li>
-  <li><b>Voorrang en kruispunten</b>: rechts gaat voor, haaientanden, rotondes, verkeerslichten en de rangorde.</li>
+  <li><span class="klaar">Klaar:</span> <b>Verkeersborden</b>, alle borden uit de wet (deze pagina).</li>
+  <li><span class="klaar">Nu:</span> <a href="blok2.html"><b>Voorrang en kruispunten</b></a>: rechts gaat voor, haaientanden, rotondes, verkeerslichten en de rangorde.</li>
   <li><b>Snelheid en verkeersregels</b>: welke snelheid waar, plaats op de weg, richting aangeven.</li>
   <li><b>Inhalen, invoegen en ritsen</b>.</li>
   <li><b>Stilstaan en parkeren</b>: waar wel en waar niet.</li>
@@ -129,6 +145,7 @@ footer{color:var(--zacht);font-size:14px;border-top:1px solid var(--lijn)}
 
 <footer class="band"><div class="in">Borden en officiële omschrijvingen: Bijlage 1 van het Reglement verkeersregels en verkeerstekens 1990 (wetten.overheid.nl, geldend vanaf 1 juli 2026). Uitleg en vragen zijn zelf gemaakt om te oefenen; bij twijfel geldt de wet.</div></footer>
 
+<script src="woorden.js"></script>
 <script src="data.js"></script>
 <script>
 {
@@ -217,6 +234,7 @@ const tabs=['leren','oefenen','examen','plan'];
 const route=()=>{const h=location.hash.slice(1);const t=tabs.includes(h)?h:'leren';tabs.forEach(x=>{$('#v-'+x).hidden=x!==t;const a=document.querySelector(`nav a[href="#${x}"]`);a.toggleAttribute('aria-current',x===t)})};
 addEventListener('hashchange',()=>{route();window.scrollTo({top:document.querySelector('nav.tabs').offsetTop})});
 route();
+woordenAan(['#lijst','#vorm','.feedback','.vraag'],['#qkaart','#ekaart']);
 }
 </script>
 </body>

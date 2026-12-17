@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Theorie auto – voorrang en kruispunten</title>
+<meta name="description" content="Voorrang en kruispunten leren voor het CBR-theorie-examen auto: rechts gaat voor, haaientanden, afslaan, rotondes, verkeerslichten en de agent. Met tekeningen en oefenvragen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1420);--ink:light-dark(#111823,#eef2f7);--zacht:light-dark(#4b5563,#a9b4c2);--lijn:light-dark(#e3e7ee,#243145);--kaart:light-dark(#f5f7fa,#152033);--blauw:#0c4da2;--rood:#d4142a;--goed:#1a7f3c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+header.held{background:var(--blauw);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 32px)}
+.held .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 12px;font-weight:800}
+.held p{font-size:18px;margin:0 0 20px;max-width:34em;opacity:.92}
+.muur{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.muur img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:10px;padding:6px}
+.stand{display:flex;gap:22px;flex-wrap:wrap;font-weight:600}
+.stand b{display:block;font-size:30px;line-height:1}
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--lijn)}
+nav.tabs .in{display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px)}
+nav.tabs a{flex:none;padding:14px 14px 12px;color:var(--zacht);text-decoration:none;font-weight:600;border-bottom:3px solid transparent}
+nav.tabs a[aria-current]{color:var(--ink);border-color:var(--rood)}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 8px}
+.uitleg{color:var(--zacht);max-width:44em;margin:0 0 18px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.chips button{font:inherit;font-weight:600;border:1px solid var(--lijn);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.vorm{background:var(--kaart);border-left:4px solid var(--blauw);padding:12px 16px;border-radius:6px;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.bord{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;background:var(--kaart);border-radius:12px;padding:14px;align-items:start}
+.bord img{width:88px;height:88px;object-fit:contain;background:#fff;border-radius:8px;padding:4px}
+.code{font-weight:800;color:var(--blauw)}
+:root .code{color:light-dark(#0c4da2,#7fb0ff)}
+.bord h3{font-size:16px;margin:2px 0 4px;line-height:1.3}
+.bord p{margin:4px 0 0;font-size:15px}
+.tip{color:light-dark(#8a1020,#ff9aa6);font-weight:600}
+.gezien{float:right;font-size:13px;color:var(--goed);font-weight:600}
+input[type=search]{font:inherit;font-size:16px;width:100%;max-width:420px;padding:11px 14px;border:1px solid var(--lijn);border-radius:10px;background:var(--bg);color:var(--ink);margin:0 0 14px}
+.quiz{max-width:720px}
+.vraagkaart{background:var(--kaart);border-radius:16px;padding:20px}
+.vraagkaart .groot{display:block;width:min(220px,60vw);height:min(220px,60vw);object-fit:contain;margin:0 auto 14px;background:#fff;border-radius:12px;padding:8px}
+.vraag{font-size:20px;font-weight:800;line-height:1.3;margin:0 0 14px}
+.opties{display:grid;gap:10px}
+.opties.plaatjes{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opties button{font:inherit;text-align:left;padding:13px 16px;min-height:48px;border:2px solid var(--lijn);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer}
+.opties.plaatjes button{padding:8px;display:grid;place-items:center}
+.opties.plaatjes img{width:100%;max-width:140px;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:8px}
+.opties button.ok{border-color:var(--goed);background:light-dark(#e8f6ec,#0f2e1b)}
+.opties button.fout{border-color:var(--rood);background:light-dark(#fdeaec,#3a1218)}
+.feedback{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--bg)}
+.knop{font:inherit;font-weight:800;background:var(--rood);color:#fff;border:0;border-radius:12px;padding:13px 22px;min-height:48px;cursor:pointer}
+.knop.licht{background:transparent;color:var(--ink);border:2px solid var(--lijn)}
+.rij{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.balk{height:8px;background:var(--lijn);border-radius:99px;overflow:hidden;margin:0 0 14px}
+.balk i{display:block;height:100%;background:var(--goed)}
+.plan ol{padding-left:22px;max-width:44em}.plan li{margin:0 0 10px}
+.klaar{color:var(--goed);font-weight:800}
+footer{color:var(--zacht);font-size:14px;border-top:1px solid var(--lijn)}
+:focus-visible{outline:3px solid #ffbf00;outline-offset:2px}
+@media(max-width:760px){.held .in{grid-template-columns:1fr}.muur{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.muur img{border-radius:6px;padding:3px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.blokken{background:light-dark(#0a3f86,#0a2a55);color:#fff}
+.blokken .in{display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px)}
+.blokken a,.blokken span{flex:none;font-weight:700;font-size:14px;padding:7px 12px;border-radius:999px;color:#fff;text-decoration:none;white-space:nowrap}
+.blokken a{background:#ffffff1f}.blokken a[aria-current]{background:#fff;color:var(--blauw)}
+.blokken span{opacity:.5}
+.wd{border-bottom:2px dotted currentColor;cursor:help;text-decoration:none}
+.wd:hover{background:light-dark(#fff4c2,#3a3313)}
+.wpop{position:absolute;z-index:50;background:var(--ink);color:var(--bg);padding:12px 14px;border-radius:10px;font-size:15px;line-height:1.45;box-shadow:0 10px 30px #0004}
+.wpop b{display:block;margin-bottom:2px}
+.wlijst{margin-top:14px;font-size:15px;background:var(--bg);border-radius:10px;padding:10px 14px}
+.wlijst summary{cursor:pointer;font-weight:700}
+.wlijst dl{margin:8px 0 0}.wlijst dt{font-weight:700;margin-top:8px}.wlijst dd{margin:0;color:var(--zacht)}
+
+.les{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px;align-items:start;padding:24px 0;border-top:1px solid var(--lijn)}
+.les:first-of-type{border-top:0}
+.les h3{font-size:22px;line-height:1.2;margin:0 0 8px}
+.nr{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--blauw);color:#fff;font-size:15px;margin-right:8px;vertical-align:2px}
+.regel{font-size:18px;font-weight:600;margin:0 0 12px}
+.les ul{margin:0;padding-left:20px}.les li{margin:0 0 6px}
+.valkuil{margin-top:12px;background:light-dark(#fdeaec,#3a1218);border-left:4px solid var(--rood);padding:10px 14px;border-radius:6px}
+.valkuil b{color:light-dark(#8a1020,#ff9aa6)}
+.situatie{width:100%;max-width:340px;display:block;border-radius:14px;margin:0 auto}
+.bordlijst{display:grid;gap:8px}
+.bordlijst div{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.bordlijst img{width:52px;height:52px;object-fit:contain;background:#fff;border-radius:8px;padding:3px}
+.vraagkaart .situatie{max-width:300px;margin-bottom:14px}
+.woordenlijst{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px 24px;margin:0}
+.woordenlijst div{padding:10px 0;border-top:1px solid var(--lijn)}
+.woordenlijst dt{font-weight:800}.woordenlijst dd{margin:2px 0 0;color:var(--zacht)}
+@media(max-width:760px){.les{grid-template-columns:1fr}.les .rechts{order:-1}}
+</style>
+</head>
+<body>
+<nav class="blokken" aria-label="Blokken"><div class="in">
+ <a href="./">Blok 1 · Borden</a><a href="blok2.html" aria-current="page">Blok 2 · Voorrang</a><span>Blok 3 · Snelheid</span><span>Blok 4 · Inhalen</span><span>Blok 5 · Parkeren</span><span>Blok 6 · Snelweg</span><span>Blok 7 · Gevaar</span><span>Blok 8 · Rijhulp</span><span>Blok 9 · Mens en auto</span><span>Blok 10 · Proefexamens</span>
+</div></nav>
+<header class="held band">
+ <div class="in" style="grid-template-columns:1fr">
+  <div>
+   <h1>Wie mag er eerst?</h1>
+   <p>Blok 2: voorrang en kruispunten. Lees eerst de 10 korte lessen met tekening. Daarna oefen je met situaties zoals op het examen. Jij bent steeds de rode auto.</p>
+   <div class="stand"><span><b id="sGoed">0</b>vragen goed</span><span><b id="sTot">0</b>vragen in totaal</span></div>
+  </div>
+ </div>
+</header>
+<nav class="tabs"><div class="in">
+ <a href="#leren">1. Leren</a><a href="#oefenen">2. Oefenen</a><a href="#woorden">Woordenlijst</a>
+</div></nav>
+<main>
+<section class="band" id="v-leren"><div class="in">
+ <h2>Leren: 10 korte lessen</h2>
+ <p class="uitleg">Elke les heeft één regel om te onthouden. Woorden met een stippellijn kun je aantikken voor uitleg.</p>
+ <div id="lessen"></div>
+ <p><a class="knop" href="#oefenen" style="display:inline-block;text-decoration:none">Ik heb alles gelezen, oefenen</a></p>
+</div></section>
+<section class="band" id="v-oefenen" hidden><div class="in quiz">
+ <h2>Oefenen</h2>
+ <p class="uitleg">Fout? Dan komt de vraag later in de ronde terug, tot je hem goed hebt. Lees de uitleg ook als je het goed had.</p>
+ <div class="rij" style="margin:0 0 14px"><button class="knop licht" type="button" id="schudden">Door elkaar</button><button class="knop licht" type="button" id="opnieuw">Opnieuw beginnen</button></div>
+ <div class="balk"><i id="qbalk" style="width:0"></i></div>
+ <div class="vraagkaart" id="qkaart"></div>
+</div></section>
+<section class="band" id="v-woorden" hidden><div class="in">
+ <h2>Woordenlijst</h2>
+ <p class="uitleg">Alle moeilijke woorden van de theorie, in gewone taal.</p>
+ <dl class="woordenlijst" id="wlijst"></dl>
+</div></section>
+</main>
+<footer class="band"><div class="in">Regels uit het Reglement verkeersregels en verkeerstekens 1990 (RVV 1990), in eigen woorden uitgelegd. Borden: RVV 1990 bijlage 1.</div></footer>
+<script src="woorden.js"></script>
+<script src="blok2.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const opslag={lees(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},schrijf(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+
+$('#lessen').innerHTML=LES.map((l,i)=>`<article class="les"><div><h3><span class="nr">${i+1}</span>${esc(l.t)}</h3><p class="regel">${esc(l.r)}</p><ul>${l.p.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>${l.v?`<div class="valkuil"><b>Let op:</b> ${esc(l.v)}</div>`:''}</div><div class="rechts">${l.s?teken(l.s):''}${l.b?`<div class="bordlijst" style="margin-top:14px">${l.b.map(([c,t])=>`<div><img src="borden/${c}.webp" alt="Bord ${c}" loading="lazy"><span><b>${c}</b> ${esc(t)}</span></div>`).join('')}</div>`:''}</div></article>`).join('');
+$('#wlijst').innerHTML=Object.entries(WOORDEN).filter(([w])=>w===w.toLowerCase()).sort((a,b)=>a[0].localeCompare(b[0])).filter((e,i,a)=>!i||a[i-1][1]!==e[1]).map(([w,u])=>`<div><dt>${esc(w)}</dt><dd>${esc(u)}</dd></div>`).join('');
+
+let goed=new Set(opslag.lees('b2goed',[]));
+$('#sTot').textContent=VRAGEN.length;
+const stand=()=>{$('#sGoed').textContent=goed.size};
+const schud=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let rij=[],klaar=0;
+const start=door=>{const n=VRAGEN.map((_,i)=>i);rij=door?schud(n):n;klaar=0;toon()};
+function toon(){
+ const k=$('#qkaart');
+ $('#qbalk').style.width=(klaar/VRAGEN.length*100)+'%';
+ if(!rij.length){k.innerHTML=`<p class="vraag">Ronde klaar!</p><p>Je hebt ${goed.size} van de ${VRAGEN.length} vragen ooit goed gehad. Doe de ronde nog een keer door elkaar, tot je alles in één keer goed hebt.</p><div class="rij"><button class="knop" type="button" onclick="start(true)">Nog een ronde</button></div>`;return}
+ const i=rij[0],q=VRAGEN[i];
+ k.innerHTML=`${q.s?teken(q.s):''}${q.b?`<img class="groot" src="borden/${q.b}.webp" alt="Bord">`:''}<p class="vraag">${esc(q.v)}</p><div class="opties">${q.o.map((o,j)=>`<button type="button" data-j="${j}">${esc(o)}</button>`).join('')}</div><div id="fb"></div>`;
+ k.querySelector('.opties').onclick=e=>{
+  const b=e.target.closest('button');if(!b||k.dataset.klaar==='1')return;
+  k.dataset.klaar='1';const j=+b.dataset.j,ok=j===q.a;
+  k.querySelectorAll('.opties button').forEach((x,n)=>{if(n===q.a)x.classList.add('ok');else if(n===j)x.classList.add('fout');x.disabled=true});
+  rij.shift();
+  if(ok){goed.add(i);klaar++;opslag.schrijf('b2goed',[...goed]);stand()}else rij.push(i);
+  $('#fb').innerHTML=`<div class="feedback"><b style="color:${ok?'var(--goed)':'var(--rood)'}">${ok?'Goed!':'Niet goed.'}</b> ${esc(q.u)}</div><div class="rij"><button class="knop" type="button" id="volgende">Volgende</button></div>`;
+  $('#volgende').onclick=()=>{delete k.dataset.klaar;toon();k.scrollIntoView({block:'nearest'})};
+  $('#volgende').focus({preventScroll:true});
+ };
+}
+$('#schudden').onclick=()=>start(true);
+$('#opnieuw').onclick=()=>start(false);
+stand();start(false);
+const tabs=['leren','oefenen','woorden'];
+const route=()=>{const h=location.hash.slice(1);const t=tabs.includes(h)?h:'leren';tabs.forEach(x=>{$('#v-'+x).hidden=x!==t;document.querySelector(`nav.tabs a[href="#${x}"]`).toggleAttribute('aria-current',x===t)});scrollTo(0,0)};
+addEventListener('hashchange',route);route();
+woordenAan(['#lessen','#fb','.vraag'],['#qkaart']);
+</script>
+</body>
+</html>
